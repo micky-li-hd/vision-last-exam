@@ -44,3 +44,11 @@ python -X utf8 authoring/build_input_video.py \
 
 ## 6. 标准答案证据
 `full_clips/` 是 6 球未截断的完整片段（含球入网或弹出的结果），文件名格式为 `shot_XX_<clip_id>_<make|miss>_full.mp4`，可与 `tests/gt.json` 逐球核对。仅供审核，不在 Docker 构建上下文中。
+
+## 2026-12-28 实测证据更新
+
+详见 [可解性审计报告](solvability/REPORT.md)，以及同目录复现脚本、测量记录和结果。
+
+Input/full-clip frame correspondence was measured at three times per shot (RGB MAE 0.35–0.70/255), and the full result clips visually support all six labels. Actual-PTS ball tracks and projected-fit sensitivity are recorded. Shot 4 projects near the rim center yet misses after contact: a 2D fit alone does **not** close the depth/collision inference. No calibrated 3D crossing-position error bound was obtained.
+
+以上实测区分了真值核查、信号保留和输入逆向求解；没有把失败的估计器或作者侧实验写成唯一可解性的证明。当前任务的完整可解性仍未闭合，维持 Draft。作者来源声明与已核实内容见 `solvability/provenance_report.json`。
