@@ -60,8 +60,15 @@ python3 tasks/forensics-chat-mosaic-multi-001/authoring/validation/test_predicti
 python3 authoring/audit_assets.py --report authoring/validation/asset_audit.json
 ```
 
-尚未完成 Harbor/Docker oracle 与 nop；当前只有本地 shell 判分验证。
-尚未附独立模型自测日志；原作者正在补充自测，取得后将如实记录完整型号、
-输入版本、是否联网、原始回答与判分。当前对话已读取真值，不作为盲测。
+GitHub CI 已通过 Harbor Oracle/Nop；新增作者材料后将再次运行 CI。
+独立 GPT 子代理自测已保存于 `self_test/gpt_codex_20261228/`，包含输入哈希、原始预测和判分。运行环境未暴露精确模型版本；提示禁止联网，未施加系统级网络隔离。作者主对话读取过真值，不作为盲测。
 按最新规范，模型答对也可报告，不强制要求指定型号失败。
 本题使用受控合成素材，其意义、真实难度和唯一可解性仍待人工审题确认。
+
+## 2026-12-28 实测证据更新
+
+详见 [可解性审计报告](solvability/REPORT.md)，以及同目录复现脚本、测量记录和结果。
+
+Four Chinese messages: 34 character positions / 290 restricted substitutions retain distinguishable signal (minimum local residual gap 0.7478269 RGB levels). Asset-only native OCR recovered no target bubble. The substitution experiment uses hidden clean glyphs and fixed supplied geometry, so it does **not** establish arbitrary-character uniqueness or an input-only recovery solver.
+
+以上实测区分了真值核查、信号保留和输入逆向求解；没有把失败的估计器或作者侧实验写成唯一可解性的证明。当前任务的完整可解性仍未闭合，维持 Draft。作者来源声明与已核实内容见 `solvability/provenance_report.json`。
