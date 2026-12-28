@@ -72,3 +72,11 @@ VLE_PICK=cand_01,cand_02,cand_05 python build_task_assets.py build   # 重建 in
 ```bash
 python3 tasks/trans-odometry-track-001/authoring/validation/test_prediction_schema.py
 ```
+
+## 2026-12-28 实测证据更新
+
+详见 [可解性审计报告](solvability/REPORT.md)，以及同目录复现脚本、测量记录和结果。
+
+Implemented video-only SIFT ground-plane motion, integrated planar path and rotation-only map matching on a 5 Hz extraction of the full video. Three explicit unprovided camera-horizon assumptions produce incorrect joint assignments; the discrete assignment changes under those assumptions. This validates an attempted computational chain, **not** successful reconstruction or unique solvability. The supplied comma2k19 MIT notice text matches the official upstream license.
+
+以上实测区分了真值核查、信号保留和输入逆向求解；没有把失败的估计器或作者侧实验写成唯一可解性的证明。当前任务的完整可解性仍未闭合，维持 Draft。作者来源声明与已核实内容见 `solvability/provenance_report.json`。
